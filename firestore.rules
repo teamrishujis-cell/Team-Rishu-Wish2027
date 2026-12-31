@@ -1,0 +1,117 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidRole(role) {
+      return role in ['Teacher', 'Parent', 'Student', 'Friend', 'Well-Wisher'];
+    }
+
+    function isValidMemoryFields(data) {
+      return data.keys().hasAll([
+          'authorId',
+          'authorName',
+          'role',
+          'note',
+          'visibility',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'authorId',
+          'authorName',
+          'role',
+          'note',
+          'mood',
+          'photoCaption',
+          'photoName',
+          'visibility',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.authorId is string
+        && data.authorId.size() >= 1
+        && data.authorId.size() <= 128
+        && data.authorName is string
+        && data.authorName.size() >= 1
+        && data.authorName.size() <= 60
+        && data.role is string
+        && isValidRole(data.role)
+        && data.note is string
+        && data.note.size() >= 1
+        && data.note.size() <= 500
+        && (!('mood' in data) || (data.mood is string && data.mood.size() <= 48))
+        && (!('photoCaption' in data) || (data.photoCaption is string && data.photoCaption.size() <= 120))
+        && (!('photoName' in data) || (data.photoName is string && data.photoName.size() <= 120))
+        && data.visibility == 'group'
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isMemoryOwnerOnWrite(data) {
+      return isVerifiedUser() && data.authorId == request.auth.uid;
+    }
+
+    match /memories/{memoryId} {
+      // Group wall notes contain zero PII and are readable by everyone invited to the celebration
+      allow get: if isValidId(memoryId) && existing().visibility == 'group';
+      allow list: if resource.data.visibility == 'group';
+
+      // Writes strictly require a verified signed-in user owning the authorId field
+      allow create: if isVerifiedUser()
+        && isValidId(memoryId)
+        && isValidMemoryFields(incoming())
+        && isMemoryOwnerOnWrite(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(memoryId)
+        && isValidMemoryFields(incoming())
+        && existing().authorId == request.auth.uid
+        && incoming().authorId == existing().authorId
+        && incoming().createdAt == existing().createdAt
+        && incoming().visibility == existing().visibility
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'authorName',
+          'role',
+          'note',
+          'mood',
+          'photoCaption',
+          'photoName',
+          'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser()
+        && isValidId(memoryId)
+        && existing().authorId == request.auth.uid;
+    }
+  }
+}

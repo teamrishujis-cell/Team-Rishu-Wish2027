@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #050505;
+  --color-deep-space: #111318;
+  --color-gold: #D4AF37;
+  --color-champagne: #F7E7B0;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-futuristic: "Orbitron", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-script: "Great Vibes", cursive;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    overscroll-behavior: none;
+  }
+
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-futuristic {
+  font-family: var(--font-futuristic);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Luxury metallic gold text gradient */
+.text-gold-metallic {
+  background: linear-gradient(
+    115deg,
+    #8c6b1c 0%,
+    #d4af37 22%,
+    #f7e7b0 48%,
+    #fff8dc 54%,
+    #d4af37 76%,
+    #9e7b22 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s ease-in-out infinite;
+}
+
+.text-gold-static {
+  background: linear-gradient(135deg, #b8902a 0%, #f7e7b0 48%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-gold-metallic {
+  background: linear-gradient(115deg, #c49b2d 0%, #f7e7b0 50%, #d4af37 100%);
+  background-size: 200% 100%;
+}
+
+.glass-obsidian {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(17, 19, 24, 0.62) 55%,
+    rgba(5, 5, 5, 0.78) 100%
+  );
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  box-shadow: 0 32px 90px -24px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(247, 231, 176, 0.14);
+}
+
+.perspective-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.text-3d-gold {
+  text-shadow:
+    0 1px 0 rgba(247, 231, 176, 0.6),
+    0 6px 24px rgba(212, 175, 55, 0.38),
+    0 18px 60px rgba(212, 175, 55, 0.22),
+    0 2px 1px rgba(0, 0, 0, 0.85);
+}
+
+@keyframes goldShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.65);
+    opacity: 0;
+  }
+}
+
+.animate-ring-pulse {
+  animation: ringPulse 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes lightSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.group:hover .animate-sheen-sweep {
+  animation: lightSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gold-metallic,
+  .animate-ring-pulse,
+  .group:hover .animate-sheen-sweep {
+    animation: none !important;
+  }
+}

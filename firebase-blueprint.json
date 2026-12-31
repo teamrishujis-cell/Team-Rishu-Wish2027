@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "MemoryNote": {
+      "title": "MemoryNote",
+      "description": "A shared New Year 2027 memory note posted by teachers, parents, students, or friends for the Swarnim Inotecs group wall.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the verified user who created the memory note.",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name shown on the memory wall.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "role": {
+          "type": "string",
+          "description": "Group relationship label for warm welcome context.",
+          "enum": ["Teacher", "Parent", "Student", "Friend", "Well-Wisher"]
+        },
+        "note": {
+          "type": "string",
+          "description": "Heartfelt memory or New Year 2027 wish note.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "mood": {
+          "type": "string",
+          "description": "Optional vibe or reflection tag from the 2027 quiz.",
+          "maxLength": 48
+        },
+        "photoCaption": {
+          "type": "string",
+          "description": "Optional short caption for an attached keepsake moment.",
+          "maxLength": 120
+        },
+        "photoName": {
+          "type": "string",
+          "description": "Optional original filename metadata for a locally attached photo.",
+          "maxLength": 120
+        },
+        "visibility": {
+          "type": "string",
+          "description": "Access scope for the memory wall query.",
+          "enum": ["group"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the memory was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the memory was last updated."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "role",
+        "note",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/memories/{memoryId}": {
+      "schema": {
+        "$ref": "#/entities/MemoryNote"
+      },
+      "description": "Shared group memory keeper notes visible to teachers, parents, students, and friends."
+    }
+  }
+}

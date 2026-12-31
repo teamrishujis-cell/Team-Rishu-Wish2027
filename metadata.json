@@ -1,0 +1,6 @@
+{
+  "name": "Swarnim Inotecs — New Year 2027",
+  "description": "Swarnim Inotecs presents a warm, futuristic New Year 2027 digital edition for everyone — featuring Honourable Director Swarnim Shrivastava, personalised quotes and poetry, AI & Robotics, music, Memory Keeper, and Team Rishu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
