@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowRight } from 'lucide-react';
 import { cinematicAudio } from '../../lib/audio';
+import { assetUrl } from '../../lib/assets';
 
-const COUNTDOWN_BG = '/src/assets/images/cosmic_gold_horizon_1798739969089.jpg';
+const COUNTDOWN_BG = assetUrl('/src/assets/images/cosmic_gold_horizon_1798739969089.jpg');
 
 interface CountdownSlideProps {
   name: string;

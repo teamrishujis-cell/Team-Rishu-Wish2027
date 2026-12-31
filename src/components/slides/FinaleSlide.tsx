@@ -3,8 +3,9 @@ import { motion } from 'framer-motion';
 import { Cpu, RotateCcw, Share2, User, UserPlus } from 'lucide-react';
 import MagneticButton from '../MagneticButton';
 import TeamRishuMark from '../TeamRishuMark';
+import { assetUrl } from '../../lib/assets';
 
-const FINALE_BG = '/src/assets/images/obsidian_gold_aurora_1798739967588.jpg';
+const FINALE_BG = assetUrl('/src/assets/images/obsidian_gold_aurora_1798739967588.jpg');
 
 interface FinaleSlideProps {
   name: string;

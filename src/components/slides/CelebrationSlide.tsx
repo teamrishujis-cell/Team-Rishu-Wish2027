@@ -6,8 +6,9 @@ import type { NamePoem } from '../../lib/poetry';
 import type { PersonalQuote } from '../../lib/quotes';
 import { buildQuoteShareMessage, copyToClipboard } from '../../lib/share';
 import { downloadKeepsakeCard } from '../../lib/keepsake';
+import { assetUrl } from '../../lib/assets';
 
-const CELEBRATION_BG = '/src/assets/images/golden_light_prism_1798739967855.jpg';
+const CELEBRATION_BG = assetUrl('/src/assets/images/golden_light_prism_1798739967855.jpg');
 
 interface CelebrationSlideProps {
   name: string;

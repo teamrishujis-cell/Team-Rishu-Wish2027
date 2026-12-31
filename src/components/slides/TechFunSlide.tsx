@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Bot, Brain, Check, Cpu, Lightbulb, RefreshCw, Sparkles, Users } from 'lucide-react';
 import MagneticButton from '../MagneticButton';
+import { assetUrl } from '../../lib/assets';
 
-const AI_ROBOTICS_IMG = '/src/assets/images/ai_robotics_gold_2027_1798740701712.jpg';
+const AI_ROBOTICS_IMG = assetUrl('/src/assets/images/ai_robotics_gold_2027_1798740701712.jpg');
 
 interface TechFunSlideProps {
   name: string;

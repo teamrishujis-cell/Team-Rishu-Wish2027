@@ -1,8 +1,9 @@
 import type { NamePoem } from './poetry';
 import type { PersonalQuote } from './quotes';
 import { sanitizeRecipientName } from './share';
+import { assetUrl } from './assets';
 
-const LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-11-23_at_10.59.51_PM_d3bc2254.jpeg';
+const LOGO_URL = assetUrl('/assets/aistudio/WhatsApp_Image_2026-11-23_at_10.59.51_PM_d3bc2254.jpeg');
 
 function wrapText(
   ctx: CanvasRenderingContext2D,

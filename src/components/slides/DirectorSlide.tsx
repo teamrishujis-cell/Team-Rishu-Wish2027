@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Pause, Play, Volume2 } from 'lucide-react';
 import MagneticButton from '../MagneticButton';
+import { assetUrl } from '../../lib/assets';
 
-const DIRECTOR_PHOTO = '/src/assets/images/swarnim_sir_hd_1798742633985.jpg';
-const SWARNIM_LOGO = '/assets/aistudio/WhatsApp_Image_2026-11-23_at_10.59.51_PM_d3bc2254.jpeg';
-const BACKDROP = '/src/assets/images/golden_light_prism_1798739967855.jpg';
+const DIRECTOR_PHOTO = assetUrl('/src/assets/images/swarnim_sir_hd_1798742633985.jpg');
+const SWARNIM_LOGO = assetUrl('/assets/aistudio/WhatsApp_Image_2026-11-23_at_10.59.51_PM_d3bc2254.jpeg');
+const BACKDROP = assetUrl('/src/assets/images/golden_light_prism_1798739967855.jpg');
 
 const DIRECTOR_MESSAGE =
   'A very warm and prosperous New Year 2027 to everyone. As we step into a new chapter defined by innovation, artificial intelligence, and boundless human potential, let us remain anchored in curiosity, discipline, and kindness. At Swarnim Inotecs and Jeewan International School, Motihari, our vision has always been simple — to empower minds with future-ready knowledge while preserving timeless values. May 2027 bring good health, purposeful growth, and proud accomplishments to every home. Wishing you and your loved ones a remarkable year ahead.';

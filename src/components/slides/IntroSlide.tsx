@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ArrowRight, RotateCcw } from 'lucide-react';
 import MagneticButton from '../MagneticButton';
+import { assetUrl } from '../../lib/assets';
 
-const INTRO_BG = '/src/assets/images/cosmic_gold_horizon_1798739969089.jpg';
-const SWARNIM_LOGO = '/assets/aistudio/WhatsApp_Image_2026-11-23_at_10.59.51_PM_d3bc2254.jpeg';
+const INTRO_BG = assetUrl('/src/assets/images/cosmic_gold_horizon_1798739969089.jpg');
+const SWARNIM_LOGO = assetUrl('/assets/aistudio/WhatsApp_Image_2026-11-23_at_10.59.51_PM_d3bc2254.jpeg');
 
 interface IntroSlideProps {
   onEnter: () => void;

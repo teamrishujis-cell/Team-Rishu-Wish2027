@@ -1,3 +1,5 @@
+import { assetUrl } from './assets';
+
 export type CardThemeId = 'obsidian' | 'champagne' | 'starlight';
 
 export interface CardThemeMeta {
@@ -20,7 +22,7 @@ export interface GreetingCardOptions {
   photoDataUrl?: string | null;
 }
 
-const SWARNIM_LOGO_URL = '/assets/aistudio/WhatsApp_Image_2026-11-23_at_10.59.51_PM_d3bc2254.jpeg';
+const SWARNIM_LOGO_URL = assetUrl('/assets/aistudio/WhatsApp_Image_2026-11-23_at_10.59.51_PM_d3bc2254.jpeg');
 
 const imageCache = new Map<string, HTMLImageElement | null>();
 

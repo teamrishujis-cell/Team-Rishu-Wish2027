@@ -16,8 +16,9 @@ import { cinematicAudio } from './lib/audio';
 import { pickRandomPoem, type NamePoem } from './lib/poetry';
 import { pickRandomQuote, type PersonalQuote } from './lib/quotes';
 import { sanitizeRecipientName } from './lib/share';
+import { assetUrl } from './lib/assets';
 
-const SWARNIM_LOGO = '/assets/aistudio/WhatsApp_Image_2026-11-23_at_10.59.51_PM_d3bc2254.jpeg';
+const SWARNIM_LOGO = assetUrl('/assets/aistudio/WhatsApp_Image_2026-11-23_at_10.59.51_PM_d3bc2254.jpeg');
 
 const SLIDE_ORDER: SceneMode[] = [
   'intro',

@@ -3,8 +3,9 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import MagneticButton from '../MagneticButton';
 import { sanitizeRecipientName } from '../../lib/share';
+import { assetUrl } from '../../lib/assets';
 
-const PORTAL_BG = '/src/assets/images/golden_light_prism_1798739967855.jpg';
+const PORTAL_BG = assetUrl('/src/assets/images/golden_light_prism_1798739967855.jpg');
 
 interface PortalSlideProps {
   initialName?: string;
